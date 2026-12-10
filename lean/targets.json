@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191008-B264-BozovicDravecKelencQuestion1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a finite simple interval graph and let \\(k\\) be a positive integer. An externally supported independent set (ESI-set) is an independent set \\(B\\subseteq V(G)\\) such that every vertex of \\(N_G(B)\\) has a neighbor in \\(V(G)\\setminus N_G[B]\\). Can one decide in polynomial time, given \\(G\\) and \\(k\\), whether \\(G\\) has an ESI-set of size at least \\(k\\)?",
+          "title": "Božović–Dravec–Kelenc Question 1 on externally supported independent sets in interval graphs",
+          "value": "Question 1 asks whether efficient decision extends from proper interval graphs to every interval graph, including those that require containment in their representations."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是有限简单区间图，\\(k\\) 是正整数。若 \\(B\\subseteq V(G)\\) 是独立集，且 \\(N_G(B)\\) 中的每个顶点在 \\(V(G)\\setminus N_G[B]\\) 中都有邻点，则称 \\(B\\) 为外部支撑独立集（ESI 集）。给定 \\(G\\) 与 \\(k\\)，能否在多项式时间内判定 \\(G\\) 是否含有大小至少为 \\(k\\) 的 ESI 集？",
+          "title": "Božović–Dravec–Kelenc 问题 1：区间图上的外部支撑独立集",
+          "value": "问题 1 询问高效判定能否从真区间图推广到所有区间图，包括其区间表示必须出现包含关系的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dragana Božović",
+          "Tanja Dravec",
+          "Aleksander Kelenc"
+        ],
+        "locator": "arXiv:2611.28073v1, §5, Question 1 (printed p. 13).",
+        "path": "README.md",
+        "prior_credit": "Božović, Dravec, and Kelenc give a linear-time algorithm on proper interval graphs in Theorem 18 and ask about all interval graphs in Question 1. The TrureTuring contributors certify the represented case in IntervalESI.Representation.solveMetered_exact. Booth–Lueker supplies the interval representation from graph input, giving an affirmative mathematical answer. A Lean proof for the graph-input bit-time target still needs the representation construction and a bit-time implementation bound.",
+        "revision": "049923c9b784c1792503d4d63ea27239bb77e4c5",
+        "sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66"
+      },
+      "state": "preparing",
+      "target_digest": "7574d739c7df4ea87efe979f0503f444631e18bb6419f01aee4138dcb74d41dd"
+    }
+  }
 }
