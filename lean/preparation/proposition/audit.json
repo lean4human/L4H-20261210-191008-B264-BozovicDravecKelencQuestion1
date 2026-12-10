@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order may be zero and the graph may be disconnected. Positive thresholds greater than the vertex count are allowed and have a negative answer.",
+      "clause": "domain-and-threshold",
+      "conclusion": "Every promised input receives the same decision equivalence from the single algorithm quantified outside the universal input binder.",
+      "definitions": "BozovicESIInstance has a natural order, a SimpleGraph on Fin order, decidable adjacency and a natural threshold. Fin order enumerates every vertex.",
+      "dependencies": "Mathlib SimpleGraph provides symmetric, loopless adjacency. Labelling a finite graph by Fin order preserves the ESI predicate and cardinality.",
+      "hypotheses": "The interval graph predicate and positivity of input.threshold are the only guards on the correctness statement.",
+      "nonvacuity": "A one-vertex isolated interval graph with threshold one is a valid positive instance, while the same graph with threshold two is a valid negative instance.",
+      "quantifiers": "The universally quantified input ranges over every finite labelled graph instance and every natural threshold satisfying the positive guard.",
+      "scope_and_credit": "The positive threshold comes from the authors’ ESI Set decision problem in §3, p. 7. Question 1 in §5, p. 13 changes the graph class to all interval graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Touching endpoints count as intersections, and the weak inequalities permit point, coincident and nested intervals. The empty endpoint family is allowed.",
+      "clause": "interval-representation",
+      "conclusion": "Adjacency holds exactly when distinct vertices have intersecting intervals. This characterizes the entire graph promised by the original question.",
+      "definitions": "The inequality left v ≤ right v makes the closed real interval nonempty. The two cross-endpoint inequalities express intersection of those intervals.",
+      "dependencies": "Finite real interval graphs admit closed bounded interval representations, with endpoints ordered and ties preserved. Mathlib real order supplies the overlap relations.",
+      "hypotheses": "The condition u ≠ v excludes a self-loop. There is no common length requirement or restriction on containment, so arbitrary interval graphs are included.",
+      "nonvacuity": "Disjoint nonempty intervals represent the edgeless graph, and identical nonempty intervals represent a complete graph. Both satisfy the promise.",
+      "quantifiers": "The endpoint functions exist for each promised graph and the overlap equivalence holds for every ordered pair of vertices.",
+      "scope_and_credit": "The interval graph definition is in §1, p. 3. The proper interval restriction used by the authors in §4 is absent from their Question 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty selected set and a singleton satisfy independence. Two adjacent distinct vertices cannot both be selected.",
+      "clause": "esi-independence",
+      "conclusion": "Every ESI witness must be independent before satisfying the external support condition. The conjunction preserves both requirements in the paper.",
+      "definitions": "selected is a Finset of Fin input.order, giving a subset of the full vertex type with no repeated elements. Its first predicate conjunct defines independence.",
+      "dependencies": "Finset membership and Mathlib SimpleGraph adjacency supply these quantifiers. The equality case follows from looplessness.",
+      "hypotheses": "The graph is simple and undirected, so the universally quantified equal-vertex case is automatically satisfied by looplessness.",
+      "nonvacuity": "A singleton isolated vertex satisfies this condition and the external support condition vacuously, giving a genuine ESI witness.",
+      "quantifiers": "For every pair of selected vertices the first conjunct requires non-adjacency, with one selected finset serving as the candidate set.",
+      "scope_and_credit": "This is the first part of the ESI definition in §2, p. 4, lines 174–179, credited there to earlier work [1].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the open neighborhood is empty, the support condition is vacuous. If it is nonempty and the closed neighborhood covers the whole graph, no witness exists.",
+      "clause": "neighborhood-and-external-support",
+      "conclusion": "The existential witness is adjacent to v and lies in V(G) outside the closed neighborhood. This enforces domination from the external support set.",
+      "definitions": "Membership in N_G(B) is v outside B with a neighbor in B. Being outside N_G[B] is w outside B with no neighbor in B.",
+      "dependencies": "SimpleGraph symmetry identifies the Lean adjacency direction with the undirected paper notation. The witness and universal non-adjacency encode the set complement exactly.",
+      "hypotheses": "The implication is triggered exactly for open-neighborhood vertices, and the independence conjunct makes selected vertices irrelevant to that implication.",
+      "nonvacuity": "In the three-vertex path, one endpoint alone is an ESI set because the other endpoint supports its neighbor. Selecting a vertex of a two-vertex complete graph fails.",
+      "quantifiers": "Each vertex v in the open neighborhood must have some adjacent witness w. The final universal quantifier checks w against every selected vertex.",
+      "scope_and_credit": "The neighborhood notation and ESI support condition appear in §2, p. 4, lines 158–179. The earlier ESI definition is attributed to reference [1].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point or isolated vertex may be selected without needing a support neighbor, because its open neighborhood contributes no obligation.",
+      "clause": "external-support-in-statement",
+      "conclusion": "The support witness exists exactly for each vertex required by the external support condition. A single globally common support vertex is unnecessary.",
+      "definitions": "The first conjunct gives a neighbor of v, and the remaining conjuncts characterize the complement of the closed neighborhood of selected.",
+      "dependencies": "Finite graph adjacency symmetry and the definition of closed neighborhood justify translating the set-complement expression to these predicates.",
+      "hypotheses": "The preceding implications require v to lie outside selected while touching at least one selected vertex. They match the stated open-neighborhood hypothesis.",
+      "nonvacuity": "The endpoint example in a three-vertex path realizes the existential support witness explicitly and satisfies all quantified conditions.",
+      "quantifiers": "The witness w is existentially quantified inside the universally quantified open-neighborhood vertex v, allowing different witnesses for different v.",
+      "scope_and_credit": "The paper’s §2, p. 4 explicitly defines the ES-condition in lines 174–179 and uses it throughout the decision problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order zero the matrix is empty and the delimiter is still present. For thresholds above the order the same encoding remains valid.",
+      "clause": "input-encoding",
+      "conclusion": "The bits encode precisely the vertex count, graph adjacency and threshold. Their length measures graph-input computation, including the binary threshold.",
+      "definitions": "The unary vertex count and false delimiter determine the size of the following square adjacency matrix. Nat.bits represents the threshold in little-endian binary.",
+      "dependencies": "List.replicate, List.ofFn, flatten and Nat.bits are standard executable representations. Standard explicit adjacency lists and matrices are polynomially interconvertible.",
+      "hypotheses": "The input graph has a decidable adjacency relation, giving one Boolean for each matrix entry. The correctness promise does not supply any endpoint coordinates.",
+      "nonvacuity": "For order one the unary prefix and delimiter are followed by one zero adjacency bit and the binary threshold, so valid graph inputs are explicit finite words.",
+      "quantifiers": "For each input instance the encoding enumerates all ordered pairs of vertex labels in row-major order and appends the threshold bits.",
+      "scope_and_credit": "This explicit encoding formalizes the input convention of the decision question in §3 and §5. It is the Lean formalization contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The algorithm is required to compute a Boolean for every encoded instance, including those outside the correctness promise. The ESI equivalence is only promised on positive interval inputs.",
+      "clause": "uniform-polynomial-machine",
+      "conclusion": "This demands a uniform polynomial bit-time algorithm for the whole class. A bound on representation-level operations alone leaves a separate proof obligation.",
+      "definitions": "TM2ComputableInPolyTime packages a deterministic polynomial-time Turing computation on the specified encodings. The output encoding is a singleton Boolean list.",
+      "dependencies": "Mathlib Computability.TuringMachine.Computable supplies the polynomial-time machine interface. The finite-alphabet conjunct enforces the conventional finite-symbol complexity model.",
+      "hypotheses": "Every machine stack alphabet is required to be finite. The graph and threshold are read from the input word without arbitrary real endpoints as input.",
+      "nonvacuity": "The promise admits positive and negative instances, so a constant answer cannot satisfy the quantified equivalence. Explicit input encoding avoids hiding graph information in the machine alphabet.",
+      "quantifiers": "The answer function and a machine computing it are existentially quantified once, before the universal graph and threshold quantifier.",
+      "scope_and_credit": "The polynomial-time question is explicitly asked by Božović, Dravec and Kelenc in §5, p. 13. The deterministic finite-alphabet bit-time realization specifies its formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold greater than the order cannot be attained. An empty graph has no positive-size witness, while all vertices of an edgeless graph form an ESI set.",
+      "clause": "decision-equivalence",
+      "conclusion": "Both acceptance and rejection directions are captured by the iff: true exactly when an ESI set of cardinality at least the threshold exists.",
+      "definitions": "The Boolean true means yes. The right side combines the ESI predicate with the natural-number inequality threshold ≤ selected.card.",
+      "dependencies": "Finset.card provides the finite size and Bool provides the decision output. The machine clause separately ensures polynomial time for this same answer function.",
+      "hypotheses": "The input is promised to be an interval graph and the threshold positive. Neither a maximum-set oracle nor the actual endpoints are given to the machine.",
+      "nonvacuity": "The single-vertex graph gives yes at threshold one and no at threshold two, demonstrating that both directions carry mathematical content.",
+      "quantifiers": "Every interval graph and positive threshold satisfies the biconditional. Inside its right side there exists a finite selected set meeting both requirements.",
+      "scope_and_credit": "Question 1 uses the ESI Set predicate defined in §3, p. 7 and asks polynomial-time solvability on all interval graphs in §5, p. 13. Theorem 18 only treats proper interval graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53935a40be85863d8b43c7e2dc0d23c8fd07cfe7d184a601c6c123c8af05c66d",
+  "repository": "lean4human/L4H-20261210-191008-B264-BozovicDravecKelencQuestion1",
+  "reviewer_operation": "site-review-xr8h5Kf9l9_2Sl-EPtPao-sAIWIVBfoS7knFwr0AesA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete numbered Question 1 in arXiv:2611.28073v1, §5, p. 13, is polynomial-time ESI Set decision on interval graphs. The source definition of ESI Set at §3, p. 7 supplies a positive threshold and the at-least size predicate, while §2, p. 4 supplies independence and external support. The interval graph definition in §1, p. 3 supplies exactly the intersection promise. Every condition is present in the frozen manuscript and the eight anchored clauses, including the universal input domain, both directions of decision correctness, explicit graph encoding and uniform polynomial-time machine. The preceding linear-time direction is a stronger unnumbered motivation, and the separately cited equality-characterization problem from reference [1] concerns a different graph invariant question. The original paper resolves the proper-interval and split-graph cases in Theorems 18 and 13 respectively. The numbered general interval-graph question is open in that version. The fixed TrureTuring declaration and external representation construction provide the documented affirmative mathematical approach, with an outstanding end-to-end Lean machine proof. Both decoded publication languages agree with the frozen English manuscript and the Lean target, and every recorded KaTeX formula has an empty warning list.",
+  "source_digest": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66",
+  "target_id": "proposition"
+}
