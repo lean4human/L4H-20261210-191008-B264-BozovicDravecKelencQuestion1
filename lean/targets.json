@@ -24,6 +24,30 @@
           "value": "问题 1 询问高效判定能否从真区间图推广到所有区间图，包括其区间表示必须出现包含关系的图。"
         }
       },
+      "review": {
+        "boundary_cases": "Touching, nested, coincident and point intervals are admitted. Empty graphs, disconnected graphs, isolated vertices and thresholds exceeding order are covered. Empty selected sets satisfy the ESI condition but cannot meet a positive threshold.",
+        "correspondence": {
+          "conclusion": "There exists one finite-alphabet deterministic polynomial-time machine computing a Boolean answer that is true iff some ESI set has cardinality at least the input threshold.",
+          "correspondence": "The Finset vertex subset, universal independence, existential support vertices and threshold inequality implement the paper’s definitions. The outer machine existential expresses the polynomial-time decision question in its affirmative direction.",
+          "definitions": "A finite simple graph admits a closed interval representation when its distinct-vertex edges are exactly interval intersections. An ESI set is independent and every open-neighborhood vertex has an adjacent witness outside its closed neighborhood.",
+          "hypotheses": "For every input of type BozovicESIInstance, correctness holds whenever left and right endpoints witnessing the interval graph exist and the natural threshold is strictly positive. The algorithm receives graph adjacency and threshold bits.",
+          "reviewer": "site-review-xr8h5Kf9l9_2Sl-EPtPao-sAIWIVBfoS7knFwr0AesA",
+          "scope": "All finite interval graphs are included, with no unit-length, properness or connectedness guard. The registered question is the numbered polynomial-time decision question. The preceding stronger linear-time motivation and the earlier equality-characterization question are independently recorded.",
+          "source_statement": "The source asks in §5, Question 1, “Is the ESI Set problem solvable in polynomial time on interval graphs?” The threshold predicate is defined in §3, p. 7, and the ESI definition in §2, p. 4."
+        },
+        "dependencies": "Mathlib SimpleGraph, Finset, real order, Nat.bits and TM2ComputableInPolyTime give the definitions. No upstream ESI solver is assumed by the target. The frozen target must receive normal server-side elaboration and admission.",
+        "domains": "Finite labelled vertices are Fin order, thresholds are natural numbers with positivity required for decision correctness, and the interval-graph property uses nonempty closed real intervals. The algorithm operates on explicit Boolean input words.",
+        "evidence": {
+          "audit_sha256": "781c31c6625e80208f0120ac4bdd26ff3881ee8503a37ff7d655f3903fd76972",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53935a40be85863d8b43c7e2dc0d23c8fd07cfe7d184a601c6c123c8af05c66d"
+        },
+        "nonvacuity": "A one-vertex graph at threshold one is a yes instance and at threshold two is a no instance. In a three-vertex path a singleton endpoint has a genuine external support witness. These examples exercise the promise and decision conditions.",
+        "preparer": "site-publication-049923c9b784c1792503d4d63ea27239bb77e4c5",
+        "reviewer": "site-review-xr8h5Kf9l9_2Sl-EPtPao-sAIWIVBfoS7knFwr0AesA",
+        "source_sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66",
+        "target_digest": "7574d739c7df4ea87efe979f0503f444631e18bb6419f01aee4138dcb74d41dd"
+      },
       "source": {
         "authors": [
           "Dragana Božović",
@@ -36,7 +60,7 @@
         "revision": "049923c9b784c1792503d4d63ea27239bb77e4c5",
         "sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7574d739c7df4ea87efe979f0503f444631e18bb6419f01aee4138dcb74d41dd"
     }
   }

@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G\\) be a finite simple interval graph and let \\(k\\) be a positive integer.",
+      "id": "domain-and-threshold",
+      "lean_fragment": "∀ input, input.isIntervalGraph → 0 < input.threshold →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An interval graph is the intersection graph of a family of nonempty closed real intervals, one per vertex.",
+      "id": "interval-representation",
+      "lean_fragment": "∃ left right : Fin input.order → ℝ,\n    (∀ v, left v ≤ right v) ∧\n    ∀ u v, input.graph.Adj u v ↔ u ≠ v ∧ left u ≤ right v ∧ left v ≤ right u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An externally supported independent set (ESI-set) is an independent set \\(B\\subseteq V(G)\\)",
+      "id": "esi-independence",
+      "lean_fragment": "(∀ u ∈ selected, ∀ v ∈ selected, ¬ input.graph.Adj u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(N_G[B]\\) is the union of \\(B\\) with all vertices adjacent to a vertex in \\(B\\), and \\(N_G(B)=N_G[B]\\setminus B\\).",
+      "id": "neighborhood-and-external-support",
+      "lean_fragment": "∀ v, v ∉ selected → (∃ u ∈ selected, input.graph.Adj v u) →\n      ∃ w, input.graph.Adj v w ∧ w ∉ selected ∧\n        ∀ u ∈ selected, ¬ input.graph.Adj w u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that every vertex of \\(N_G(B)\\) has a neighbor in \\(V(G)\\setminus N_G[B]\\).",
+      "id": "external-support-in-statement",
+      "lean_fragment": "∃ w, input.graph.Adj v w ∧ w ∉ selected ∧\n        ∀ u ∈ selected, ¬ input.graph.Adj w u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target encodes the graph by its adjacency matrix and the threshold in binary.",
+      "id": "input-encoding",
+      "lean_fragment": "List.replicate input.order true ++ [false] ++\n    (List.ofFn fun u : Fin input.order => List.ofFn fun v : Fin input.order =>\n      @decide (input.graph.Adj u v) (input.decidableAdj u v)).flatten ++ input.threshold.bits",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It asks for one finite-alphabet deterministic Turing machine with a polynomial bound in the encoded input length.",
+      "id": "uniform-polynomial-machine",
+      "lean_fragment": "∃ answer : BozovicESIInstance → Bool,\n    (∃ machine : Turing.TM2ComputableInPolyTime BozovicESIInstance.encode (fun b => [b]) answer,\n      ∀ k : machine.tm.K, Finite (machine.tm.Γ k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can one decide in polynomial time, given \\(G\\) and \\(k\\), whether \\(G\\) has an ESI-set of size at least \\(k\\)?",
+      "id": "decision-equivalence",
+      "lean_fragment": "∀ input, input.isIntervalGraph → 0 < input.threshold →\n      (answer input = true ↔ ∃ selected, input.isESI selected ∧ input.threshold ≤ selected.card)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-049923c9b784c1792503d4d63ea27239bb77e4c5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the affirmative answer as one finite-alphabet deterministic polynomial-time machine on adjacency-matrix graph inputs and binary thresholds. Its Boolean result is equivalent to existence of an ESI set of the required size on every promised instance.",
+      "credit": "Dragana Božović, Tanja Dravec and Aleksander Kelenc are the proposers of Question 1 in arXiv:2611.28073v1, §5, p. 13. They credit earlier work [1] for the ESI parameter. TrureTuring provides certified threshold correctness and polynomial charged-operation bounds when an interval representation is supplied. The dossier cites Booth–Lueker for the external graph-to-representation conversion. A complete Lean bit-time machine proof remains outstanding.",
+      "motivation": "Theorem 18 of the source paper solves maximum externally supported independence on proper interval graphs in linear time. The authors ask whether polynomial-time decision extends to all interval graphs, where intervals in a representation may contain one another.",
+      "statement": "Let \\(G\\) be a finite simple interval graph and let \\(k\\) be a positive integer. An externally supported independent set (ESI-set) is an independent set \\(B\\subseteq V(G)\\) such that every vertex of \\(N_G(B)\\) has a neighbor in \\(V(G)\\setminus N_G[B]\\). Can one decide in polynomial time, given \\(G\\) and \\(k\\), whether \\(G\\) has an ESI-set of size at least \\(k\\)?",
+      "title": "Božović–Dravec–Kelenc Question 1 on externally supported independent sets in interval graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题用邻接矩阵和二进制阈值编码输入，要求存在统一的有限字母表确定性多项式时间图灵机，并在所有正阈值的区间图实例上验证布尔答案与 ESI 集存在性及大小条件等价。",
+      "credit": "Dragana Božović、Tanja Dravec 与 Aleksander Kelenc 在 arXiv:2611.28073v1 第 5 节第 13 页提出问题 1，文中将 ESI 概念归于前作 [1]。TrureTuring 的固定声明验证给定区间表示的阈值判定和计费多项式界，档案借助外部 Booth–Lueker 算法得到图输入的数学肯定答案。完整图输入比特时间形式化仍待补齐。",
+      "motivation": "原论文定理 18 给出了真区间图最大外部支撑独立集的线性时间算法，作者进一步询问能否把多项式时间判定推广到允许区间包含关系的一般区间图。",
+      "statement": "设 \\(G\\) 是有限简单区间图，\\(k\\) 是正整数。若 \\(B\\subseteq V(G)\\) 是独立集，且 \\(N_G(B)\\) 中的每个顶点在 \\(V(G)\\setminus N_G[B]\\) 中都有邻点，则称 \\(B\\) 为外部支撑独立集（ESI 集）。给定 \\(G\\) 与 \\(k\\)，能否在多项式时间内判定 \\(G\\) 是否含有大小至少为 \\(k\\) 的 ESI 集？",
+      "title": "Božović–Dravec–Kelenc 问题 1：区间图上的外部支撑独立集"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191008-B264-BozovicDravecKelencQuestion1",
+  "review_scope": {
+    "boundary_cases": "Touching, nested, coincident and point intervals are admitted. Empty graphs, disconnected graphs, isolated vertices and thresholds exceeding order are covered. Empty selected sets satisfy the ESI condition but cannot meet a positive threshold.",
+    "correspondence": {
+      "conclusion": "There exists one finite-alphabet deterministic polynomial-time machine computing a Boolean answer that is true iff some ESI set has cardinality at least the input threshold.",
+      "correspondence": "The Finset vertex subset, universal independence, existential support vertices and threshold inequality implement the paper’s definitions. The outer machine existential expresses the polynomial-time decision question in its affirmative direction.",
+      "definitions": "A finite simple graph admits a closed interval representation when its distinct-vertex edges are exactly interval intersections. An ESI set is independent and every open-neighborhood vertex has an adjacent witness outside its closed neighborhood.",
+      "hypotheses": "For every input of type BozovicESIInstance, correctness holds whenever left and right endpoints witnessing the interval graph exist and the natural threshold is strictly positive. The algorithm receives graph adjacency and threshold bits.",
+      "reviewer": "site-review-xr8h5Kf9l9_2Sl-EPtPao-sAIWIVBfoS7knFwr0AesA",
+      "scope": "All finite interval graphs are included, with no unit-length, properness or connectedness guard. The registered question is the numbered polynomial-time decision question. The preceding stronger linear-time motivation and the earlier equality-characterization question are independently recorded.",
+      "source_statement": "The source asks in §5, Question 1, “Is the ESI Set problem solvable in polynomial time on interval graphs?” The threshold predicate is defined in §3, p. 7, and the ESI definition in §2, p. 4."
+    },
+    "dependencies": "Mathlib SimpleGraph, Finset, real order, Nat.bits and TM2ComputableInPolyTime give the definitions. No upstream ESI solver is assumed by the target. The frozen target must receive normal server-side elaboration and admission.",
+    "domains": "Finite labelled vertices are Fin order, thresholds are natural numbers with positivity required for decision correctness, and the interval-graph property uses nonempty closed real intervals. The algorithm operates on explicit Boolean input words.",
+    "nonvacuity": "A one-vertex graph at threshold one is a yes instance and at threshold two is a no instance. In a three-vertex path a singleton endpoint has a genuine external support witness. These examples exercise the promise and decision conditions.",
+    "preparer": "site-publication-049923c9b784c1792503d4d63ea27239bb77e4c5",
+    "reviewer": "site-review-xr8h5Kf9l9_2Sl-EPtPao-sAIWIVBfoS7knFwr0AesA",
+    "source_sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66",
+    "target_digest": "7574d739c7df4ea87efe979f0503f444631e18bb6419f01aee4138dcb74d41dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dragana Božović",
+      "Tanja Dravec",
+      "Aleksander Kelenc"
+    ],
+    "locator": "arXiv:2611.28073v1, §5, Question 1 (printed p. 13).",
+    "path": "README.md",
+    "prior_credit": "Božović, Dravec, and Kelenc give a linear-time algorithm on proper interval graphs in Theorem 18 and ask about all interval graphs in Question 1. The TrureTuring contributors certify the represented case in IntervalESI.Representation.solveMetered_exact. Booth–Lueker supplies the interval representation from graph input, giving an affirmative mathematical answer. A Lean proof for the graph-input bit-time target still needs the representation construction and a bit-time implementation bound.",
+    "revision": "049923c9b784c1792503d4d63ea27239bb77e4c5",
+    "sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66"
+  },
+  "source_digest": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66",
+  "sources": {
+    "README.md": {
+      "sha256": "ba1579dd6cb1e029885c9ede661816a0e54324af2aa335df67db3d8c03536b66"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Nat.Bits\nimport Mathlib.Data.Real.Basic\n\n/-- An adjacency-matrix instance of the ESI Set decision problem. -/\nstructure BozovicESIInstance where\n  order : ℕ\n  graph : SimpleGraph (Fin order)\n  decidableAdj : DecidableRel graph.Adj\n  threshold : ℕ\n\n/-- The unary vertex count and a zero delimiter precede the row-major adjacency matrix\nand the little-endian binary threshold. -/\ndef BozovicESIInstance.encode (input : BozovicESIInstance) : List Bool :=\n  List.replicate input.order true ++ [false] ++\n    (List.ofFn fun u : Fin input.order => List.ofFn fun v : Fin input.order =>\n      @decide (input.graph.Adj u v) (input.decidableAdj u v)).flatten ++ input.threshold.bits\n\n/-- The graph admits a representation by nonempty closed real intervals. -/\ndef BozovicESIInstance.isIntervalGraph (input : BozovicESIInstance) : Prop :=\n  ∃ left right : Fin input.order → ℝ,\n    (∀ v, left v ≤ right v) ∧\n    ∀ u v, input.graph.Adj u v ↔ u ≠ v ∧ left u ≤ right v ∧ left v ≤ right u\n\n/-- An independent set whose open neighborhood is dominated from outside its closed\nneighborhood. -/\ndef BozovicESIInstance.isESI (input : BozovicESIInstance)\n    (selected : Finset (Fin input.order)) : Prop :=\n  (∀ u ∈ selected, ∀ v ∈ selected, ¬ input.graph.Adj u v) ∧\n    ∀ v, v ∉ selected → (∃ u ∈ selected, input.graph.Adj v u) →\n      ∃ w, input.graph.Adj v w ∧ w ∉ selected ∧\n        ∀ u ∈ selected, ¬ input.graph.Adj w u\n\n/-- Božović–Dravec–Kelenc Question 1, with graph input and polynomial bit time. -/\ndef wishpool_target_prop : Prop :=\n  ∃ answer : BozovicESIInstance → Bool,\n    (∃ machine : Turing.TM2ComputableInPolyTime BozovicESIInstance.encode (fun b => [b]) answer,\n      ∀ k : machine.tm.K, Finite (machine.tm.Γ k)) ∧\n    ∀ input, input.isIntervalGraph → 0 < input.threshold →\n      (answer input = true ↔ ∃ selected, input.isESI selected ∧ input.threshold ≤ selected.card)\n",
+    "state": "preparing",
+    "target_digest": "7574d739c7df4ea87efe979f0503f444631e18bb6419f01aee4138dcb74d41dd"
+  },
+  "target_id": "proposition"
+}
